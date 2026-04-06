@@ -3,7 +3,7 @@ requires = ["setuptools>=45", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 name = "todo_app"
 version = "0.1.0"
 description = "A simple CLI Todo application"

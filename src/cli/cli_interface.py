@@ -42,12 +42,12 @@ class CLIInterface:
     def _get_valid_input(self, prompt, required=True, min_length=1):
         """
         Get validated input from user.
-        
+
         Args:
             prompt: The prompt to display
             required: Whether input is required
             min_length: Minimum length of input
-            
+
         Returns:
             str: Validated user input
         """
@@ -62,21 +62,21 @@ class CLIInterface:
                     continue
                 return user_input
             except EOFError:
-                print("\nUse option 7 to quit.")
-                continue
+                print("\n\n[INFO] End of input detected. Quitting application.")
+                sys.exit(0)
             except KeyboardInterrupt:
-                print("\n\nUse option 7 to quit.")
-                continue
+                print("\n\n[INFO] Interrupted. Quitting application.")
+                sys.exit(0)
 
     def _get_valid_int(self, prompt, min_value=None, max_value=None):
         """
         Get a valid integer input from user.
-        
+
         Args:
             prompt: The prompt to display
             min_value: Minimum allowed value
             max_value: Maximum allowed value
-            
+
         Returns:
             int: Validated integer
         """
@@ -84,7 +84,7 @@ class CLIInterface:
             try:
                 user_input = input(prompt).strip()
                 value = int(user_input)
-                
+
                 if min_value is not None and value < min_value:
                     print(f"Value must be at least {min_value}.")
                     continue
@@ -96,11 +96,11 @@ class CLIInterface:
                 print("Please enter a valid number.")
                 continue
             except EOFError:
-                print("\nUse option 7 to quit.")
-                continue
+                print("\n\n[INFO] End of input detected. Quitting application.")
+                sys.exit(0)
             except KeyboardInterrupt:
-                print("\n\nUse option 7 to quit.")
-                continue
+                print("\n\n[INFO] Interrupted. Quitting application.")
+                sys.exit(0)
 
     def _handle_add(self):
         """Handle adding a new task."""

@@ -26,8 +26,9 @@ class TodoService:
         """Initialize the TodoService with an empty collection or load from file."""
         self.items = {}
         self.next_id = 1
+        # Save data file in the project root directory (parent of src)
         self.data_file = data_file or os.path.join(
-            os.path.dirname(os.path.dirname(__file__)), 
+            os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
             "todos.json"
         )
         self._load_data()
